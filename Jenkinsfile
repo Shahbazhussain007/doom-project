@@ -46,15 +46,15 @@ pipeline {
 
         stage('Build and Deploy with Docker') {
             steps {
-                sh 'docker-compose up -d --build'
+                sh 'docker-compose -p fikar-plus-doctor up -d --build'
             }
         }
 
         stage('Verify Deployment') {
             steps {
-                sh 'docker-compose ps'
+                sh 'docker-compose -p fikar-plus-doctor ps'
                 sh '''
-                    docker-compose exec -T app node -e "fetch('http://127.0.0.1:8080/api/health').then(r => { console.log('Health HTTP:', r.status); process.exit(r.ok ? 0 : 1); }).catch(e => { console.error(e); process.exit(1); })"
+                    docker-compose -p fikar-plus-doctor exec -T app node -e "fetch('http://127.0.0.1:8080/api/health').then(r => { console.log('Health HTTP:', r.status); process.exit(r.ok ? 0 : 1); }).catch(e => { console.error(e); process.exit(1); })"
                 '''
             }
         }
